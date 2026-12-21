@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,user-scalable=no"><title>福建技术师范学院 · 求真漫游 · V6.2.10 南门</title>
+<style>
+body{margin:0;overflow:hidden;background:#99d7ff;color:white;font:14px system-ui;touch-action:none;user-select:none}aside,nav,#pad,#map{position:fixed;background:#092d33df;border:1px solid #ffffff47;border-radius:16px;padding:12px;backdrop-filter:blur(8px)}aside{top:14px;left:14px;pointer-events:none}small{color:#99e6cf;letter-spacing:2px}b{display:block;font-size:19px}nav{bottom:16px;right:14px;padding:6px}button{color:white;background:transparent;border:none;font:bold 14px system-ui;padding:9px;border-radius:10px}button:hover,button.on{background:#b0efd9;color:#123}#pad{bottom:18px;left:18px;width:94px;height:94px;border-radius:50%;padding:0;background:#17444c66}i{position:absolute;left:26px;top:26px;background:#fff9;width:42px;height:42px;border-radius:50%}#map{right:14px;top:14px;padding:3px;width:96px;border-radius:50%}footer{position:fixed;bottom:80px;right:18px;text-shadow:0 1px 4px black;font-size:12px;pointer-events:none}@media(max-width:600px){button{padding:6px 4px;font-size:12px}nav{right:6px;padding:3px}footer{font-size:10px;bottom:67px}#pad{zoom:.85}footer{font-size:11px}}
+@media(max-width:460px){nav{max-width:204px}footer{display:none}}canvas{display:block}body{font-family:system-ui,"Noto Sans CJK SC",sans-serif}
+aside{padding:12px 16px;background:linear-gradient(118deg,#102f32f2,#133c41d9);box-shadow:0 6px 21px #112e3921}
+aside small{font-size:11px;letter-spacing:1px;color:#b5dac7}aside b{margin:2px 0 3px;font-weight:650;letter-spacing:1px}#count{font-size:11px;color:#d1e9df}
+nav{display:flex;flex-wrap:wrap;gap:3px;background:#102f32e8;box-shadow:0 6px 14px #142f3a38}button{cursor:pointer}
+button[aria-pressed=true]{background:#c8e5ce;color:#102f32}
+@media(max-width:460px){nav{display:grid;grid-template-columns:1fr 1.65fr 1.3fr;gap:2px;max-width:calc(100vw - 117px)}button{padding:8px 3px;white-space:nowrap}aside{padding:9px 12px}aside b{font-size:17px}}
+#detail-map-dialog{box-sizing:border-box;width:min(730px,calc(100vw - 20px),calc(136dvh - 118px));max-width:none;max-height:calc(100dvh - 16px);padding:12px;background:#102e34;color:white;border:1px solid #ffffff70;border-radius:16px;box-shadow:0 12px 80px #0006;overflow:auto;touch-action:pan-y}
+#detail-map-dialog::backdrop{background:#081c20ad}
+#detail-map-dialog header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+#detail-map-title{margin:0;font-size:clamp(15px,3.8vw,22px)}
+#detail-map-close{min-width:42px;min-height:40px;font-size:20px;line-height:1;background:#fff2}
+#detail-map-body{display:grid;grid-template-columns:minmax(0,1fr) 166px;gap:12px;align-items:center}
+#detail-map-plot{position:relative;width:100%;margin:auto;border-radius:12px;overflow:hidden}
+#detail-map{width:100%;height:auto;aspect-ratio:1}
+#detail-map-actions{display:grid;gap:8px}
+#detail-map-dialog .map-action{min-height:44px;padding:7px 5px;background:#c9eee1;color:#173739;font-size:clamp(12px,3.3vw,16px);white-space:normal}
+#detail-map-dialog .map-pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;padding:0;border:2px solid white;border-radius:50%;background:#103b43e8;color:white;font-size:15px;line-height:1;box-shadow:0 1px 5px #000c;touch-action:manipulation}
+#detail-map-dialog .map-pin:hover,#detail-map-dialog .map-action:hover{background:#fff1b3;color:#132f34}
+#detail-map-dialog button:focus-visible,#map:focus-visible{outline:3px solid #ffd15c;outline-offset:2px}
+#detail-map-guide{margin:8px 0 0;color:#bbe6d9;font-size:12px}
+@media(max-width:620px){#detail-map-dialog{width:min(440px,calc(100vw - 20px));padding:9px}#detail-map-body{grid-template-columns:minmax(0,1fr);gap:8px}#detail-map-plot{width:min(100%,max(145px,calc(100dvh - 178px)))}#detail-map-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}}
+@media(max-height:430px) and (orientation:landscape){
+#detail-map-dialog{width:min(580px,calc(100vw - 24px));padding:8px 11px}
+#detail-map-dialog header{margin:0 0 4px}
+#detail-map-body{grid-template-columns:minmax(0,1fr) minmax(128px,39%);gap:8px}
+#detail-map-plot{width:min(100%,calc(100dvh - 110px))}
+#detail-map-actions{grid-template-columns:1fr;gap:4px}
+#detail-map-dialog .map-action{min-height:min(40px,12dvh);padding:2px}
+#detail-map-dialog .map-pin{width:29px;height:29px;font-size:13px}
+#detail-map-guide{margin:4px 0 0}
+footer{display:none}
+}
+@media(max-width:360px){#map{width:80px}aside b{font-size:15px}aside{max-width:148px}}
+#qy-call{position:fixed;z-index:4;bottom:max(25%,112px);left:50%;transform:translateX(-50%);background:#103b43ed;box-shadow:0 4px 18px #09292342;border:1px solid #b9ead4;color:white;padding:12px 20px;white-space:nowrap;border-radius:22px}
+#qy-dialog{background:#153a3e;color:white;max-width:calc(100vw - 64px);width:300px;border:1px solid #96c9c6;border-radius:18px;padding:20px}
+#qy-dialog::backdrop{background:#06172399}
+#qy-dialog h2{margin:0;font-size:21px}
+#qy-status{color:#c5e6e0;margin:8px 0 14px}
+#qy-dialog button{width:100%;min-height:44px}
+#qy-pick{background:#c9eee1;color:#173739}
+#qy-cancel{margin-top:6px}
+@media(max-height:400px){#qy-call{bottom:74px}}
+</style>
+<button type="button" id="qy-call" hidden aria-haspopup="dialog">青云梯</button>
+<dialog id="qy-dialog" aria-labelledby="qy-h"><h2 id="qy-h">青云梯</h2><p id="qy-status" aria-live="polite"></p><button type="button" id="qy-pick" autofocus>选择楼层</button><button id="qy-cancel" type="button">取消</button></dialog>
+<aside><small>福建技术师范学院</small><b id="loc"></b><span id="count"></span></aside><canvas id="map" width=204 height=204 role="button" tabindex="0" aria-label="打开校园导览" aria-haspopup="dialog"></canvas>
+<div id="pad"><i id="knob"></i></div><footer>拖动转向 · 滚轮拉近 · WASD 移动 · 左右 Shift 切换冲刺 · <b id="pace">步行</b></footer><nav></nav>
+<dialog id="detail-map-dialog" aria-labelledby="detail-map-title" aria-describedby="detail-map-guide">
+<header><h2 id="detail-map-title">五马山南片区 · 场景地图</h2><button type="button" id="detail-map-close" aria-label="关闭导览" autofocus>×</button></header>
+<div id="detail-map-body"><div id="detail-map-plot"><canvas id="detail-map" width="500" height="500" aria-hidden="true"></canvas></div><div id="detail-map-actions" aria-label="四个传送地点"></div></div>
+<p id="detail-map-guide">点编号或地点传送 · 黄箭头为你的位置和朝向 · 青色虚线为青云步桥。橙色：笃行教学楼 1–5 号；粉色：求真园 1–7 号。楼号对照迎新总图，非实测地图。</p>
+</dialog>
+<script>@@V6_THREE_JS@@</script>
+<script>@@V6_SCENE_JS@@</script>

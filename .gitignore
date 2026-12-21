@@ -1,0 +1,9 @@
+Qiuzhen_v*.html
+node_modules/
+__pycache__/
+.env
+.env.*
+*.zip
+checks/*.log
+checks/*.png
+checks/*.jpg
