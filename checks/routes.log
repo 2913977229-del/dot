@@ -1,0 +1,56 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+gate stairs 27.12 642 0 [] 0
+gate stairs 52.32 552 0 [] 0
+stair edge 26 171 0 [] 5.45
+stair edge 27.12 171 0 [] 5.45
+stair edge 52.32 171 0 [] 5.45
+stair edge 50.08 171 0 [] 5.45
+57 stair lines at 10cm spacing 27.12 0
+57 stair lines at 10cm spacing 52.32 0
+gate ground 461 0 [] 0
+entry 25.4 82 0 [] 11.7
+entry 30.6 82 0 [] 11.7
+court 201 0 [] 2.4
+bridge 2133 0 [] 8.51
+arrival [
+  [ '求真园', -64, 165, false, 0 ],
+  [ '宝琛图书馆', -44, -23, false, 8.5 ],
+  [ '笃行楼群', -115, -104, false, 8.5 ],
+  [ '南门', 128, 42, false, 0 ]
+]
+meshes 1048
+Movement via frame(), dt=.04, mocked WebGL in this geometric test only
+finished gate up and down 27.12 666 0.04 5.51
+finished gate up and down 52.32 574 0.04 5.51
+finished gate at z26 170 0.04 5.51
+finished gate at z50.08 170 0.04 5.51
+finished gate underpass 460 0.04 0.06
+finished library 25.4 68 8.54 11.74
+finished library 30.6 68 8.54 11.76
+finished court stairs Q3 Q2 1614 0.04 2.46
+finished dining to Q3 Q2 2168 0.04 2.46
+PASS monotone ramp, upper level, stair heights, fence, retaining walls and recycling shelter
+court lane -2.9 60 0 [] 0.8091642977069068
+finished Q1 lane -2.9 678 0.04 0.85
+court lane 0 60 0 [] 0.8091642977069068
+finished Q1 lane 0 678 0.04 0.87
+court lane 2.9 60 0 [] 0.8091642977069068
+finished Q1 lane 2.9 678 0.04 0.87
+finished south bend clear 640 0.04 0.06
+finished bridge two ways 1890 8.55 8.57
+finished gate via 1F and ring stair to upper bridge then return 894 0.04 8.57
+finished ground below lift platform 484 0.04 0.06
+PASS clear ground 1989 samples
+finished straight through cleared pavement 74 0.04 0.06
+finished previous path and back 98 0.04 0.06
+GATE6211GRID {"ground":[[39.5,[]],[39.75,[]],[40,[]],[40.25,[]],[40.5,[]],[40.75,[]],[41,[]],[41.25,[]],[41.5,[]],[41.75,[]],[42,[]],[42.25,[]],[42.5,[]],[42.75,[]],[43,[]],[43.25,[]],[43.5,[]],[43.75,[]],[44,[]],[44.25,[]],[44.5,[]]],"apron":[[38.5,[]],[38.75,[]],[39,[]],[39.25,[]],[39.5,[]],[39.75,[]],[40,[]],[40.25,[]],[40.5,[]],[40.75,[]],[41,[]],[41.25,[]],[41.5,[]],[41.75,[]],[42,[]],[42.25,[]],[42.5,[]],[42.75,[]],[43,[]],[43.25,[]],[43.5,[]],[43.75,[]],[44,[]],[44.25,[]],[44.5,[]],[44.75,[]],[45,[]],[45.25,[]],[45.5,[]]],"stairCross":[[107.1,[[107.1,30.22,0,true],[107.1,30.32,0,true],[107.1,30.42,0,true],[107.1,30.52,0,true],[107.1,30.62,0,true],[107.1,30.72,0,true],[107.1,30.82,0,true],[107.1,30.92,0,true],[107.1,31.02,0,true],[107.1,31.12,0,true],[107.1,31.22,0,true],[107.1,31.32,0,true],[107.1,31.42,0,true],[107.1,31.52,0,true],[107.1,31.62,0,true],[107.1,47.82,0,true],[107.1,47.92,0,true],[107.1,48.02,0,true],[107.1,48.12,0,true],[107.1,48.22,0,true],[107.1,48.32,0,true],[107.1,48.42,0,true],[107.1,48.52,0,true],[107.1,48.62,0,true],[107.1,48.72,0,true],[107.1,48.82,0,true],[107.1,48.92,0,true],[107.1,49.02,0,true],[107.1,49.12,0,true],[107.1,49.22,0,true]]],[107.35,[]],[107.6,[]],[107.85,[]],[108.1,[]],[108.35,[]],[108.6,[]],[108.85,[]],[109.1,[]],[109.35,[]],[109.6,[[109.6,30.02,0,true],[109.6,30.12,0,true],[109.6,30.22,0,true],[109.6,30.32,0,true],[109.6,30.42,0,true],[109.6,30.52,0,true],[109.6,30.62,0,true],[109.6,30.72,0,true],[109.6,30.82,0,true],[109.6,30.92,0,true],[109.6,31.02,0,true],[109.6,31.12,0,true],[109.6,31.22,0,true],[109.6,31.32,0,true],[109.6,31.42,0,true],[109.6,31.52,0,true],[109.6,31.62,0,true],[109.6,31.72,0,true],[109.6,31.82,0,true],[109.6,31.92,0,true],[109.6,32.02,0,true],[109.6,32.12,0,true],[109.6,32.22,0,true],[109.6,32.32,0,true],[109.6,32.42,0,true],[109.6,32.52,0,true],[109.6,32.62,0,true],[109.6,32.72,0,true],[109.6,32.82,0,true],[109.6,32.92,0,true],[109.6,51.02,0,true],[109.6,51.12,0,true],[109.6,51.22,0,true],[109.6,51.32,0,true],[109.6,51.42,0,true],[109.6,51.52,0,true],[109.6,51.62,0,true],[109.6,51.72,0,true],[109.6,51.82,0,true],[109.6,51.92,0,true],[109.6,52.02,0,true],[109.6,52.12,0,true],[109.6,52.22,0,true],[109.6,52.32,0,true]]]]}
+ring counts 269 [ 136, 133 ]
+lateral samples 10665 outside 0
+branch [
+  [ 8.22, 56.18, true ],
+  [ -1.93, 60.12, true ],
+  [ -4.12, 66.34, false ]
+]
+PASS simulation
+PASS terrain samples 34695 overlaps inferred from original hill term 340 min clearance 0.12699954223632837 west max slope before/after 0.47022073307768714 0.27056355881636734 lane angle -2.1583951023931958
+V6.2.6 local road triangle centroids / clearance / buried / anchors 19834 0.08924231735285182 0 278

@@ -1,0 +1,9 @@
+Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation
+sprint -148.5 161 to -149.76 161
+sprint -153 162 to -151.11 162
+sprint -148.5 161 to -147.24 161
+sprint -115 145 to -115 141.85000000000002
+sprint -225 169 to -225 174.03999999999996
+sprint -220 173 to -220 174.89
+sprint -235 175 to -235 178.14999999999998
+PASS running wall, fence, shed, bank and road center 34

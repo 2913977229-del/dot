@@ -1,43 +1,17 @@
-# 五马山求真漫游 V6.2.10
+# 求真漫游 V6.2.11 · 求真园
 
-此版从 V6.2.9 移除南门外卖架、喷泉、底座、水波动画和专属碰撞。保留原铺装、双侧台阶、岗亭、青云梯、楼号及校名红字。校名白天弱发光，傍晚增强。
+这是从 V6.2.10 延续的 V6.2.11 交付版。上一版 HTML 的 SHA-256 是 e177f2931710047ff2f58a165fbc3baa9057e36b8cc695769a988a9a6a5b2cab。独立发布分支 campus-v6.2.11 不改变旧版本，未打包现场照片。详细接手路线见 [HANDOFF.md](HANDOFF.md)。
 
-## 离线试玩
+## 试玩
+用 Chrome 或 Edge 打开 Qiuzhen_v6_2_11.html。右上地图可传送到求真园。WASD 移动，拖动转向，滚轮调整距离，任一 Shift 单按切换冲刺，电梯门前按 E，触屏可用摇杆。右下可切换昼夜。
 
-用支持 WebGL 的桌面 Chrome 或 Edge 打开 `Qiuzhen_v6_2_10.html`。如刚拉取源码，请先按下一节生成此文件。打开右上地图，点「南门」。WASD 移动，拖动转向，滚轮调整视距。任一 Shift 单按切换冲刺，电梯门口按 E 或点提示。点「傍晚」与「白天」切换。触屏可用摇杆。未验证手机真机性能。
+- 从球场西侧开口出来，在低处沿围网去楼梯脚。面向上方时球场在右，高侧挡墙在左。两段踏步之间是平段。上端回望，球场在左，求真三外墙可见白色竖排楼号。沿高侧步道转到楼间即可到求真三和求真二门前。
+- 食堂在蓝跑道一侧。从入口外的低处沿球场与求真一之间的路向西走，经过上坡和平段后向左转入求真二、三之间的路。红棕色垃圾分类收集屋在求真二门前道路对面，背后格构坡禁止穿行。宿舍、食堂和收集屋均为外景。
 
-## 从干净的 Git 工作树重建
+## 照片关系与估算
+以用户说明和球场正反两端的实拍确认相对朝向。实拍未提供测量坐标，保留两栋宿舍原有的 2.4 模型单位高差，球场与食堂仍在低处。楼梯沿模型负 Z 方向上行，中心 X=-148.5，低端 Z=168，高端 Z=151。两段各 8 级，每级高 0.15，平台长度 9。主路坡面从 X=-140 至 -158，前 12 个水平单位上升约 1.92，约 16%（9.1°），后 6 个单位渐缓到零坡度。道路有弯曲，实际沿线坡度略有差异。以上参数、出入口、墙体、收集屋位置与外观均为模型估计，不可用作现场测绘或通行指南。未验证手机真机性能。
 
-在仓库根目录运行以下命令。仅需 Python 3 标准库。Windows 可用 `py -3 rebuild.py`。无需 npm、联网、服务器或 Git LFS。脚本会重新生成同名 HTML，请编辑源码并保存更改。
+## 重建与测试
+在包根目录执行 python3 rebuild.py，随后执行 sha256sum -c SHA256SUMS.txt。Windows 可用 py -3 rebuild.py 和 Get-FileHash。只需 Python 3 标准库和随包的 scene.js、shell.html、three.min.js。Three.js r160 沿用前版，MIT 许可见 THREE-LICENSE.txt。其余项目及学校标识未另授公开许可。
 
-```sh
-python3 rebuild.py
-sha256sum -c SHA256SUMS.txt
-```
-
-Windows PowerShell 可用 `Get-FileHash .\Qiuzhen_v6_2_10.html -Algorithm SHA256` 核对生成物。基线 HTML 的 SHA-256 为 `e177f2931710047ff2f58a165fbc3baa9057e36b8cc695769a988a9a6a5b2cab`。校验清单针对本次发布，后续修改源码应更新校验值。
-
-## 最小独立源码树
-
-```text
-.
-├── .gitattributes
-├── .gitignore
-├── README.md
-├── SHA256SUMS.txt
-├── THREE-LICENSE.txt
-├── rebuild.py
-├── scene.js
-├── shell.html
-└── three.min.js
-```
-
-构建仅读取 `scene.js`、`shell.html`、`three.min.js`，并由 `rebuild.py` 逐字节内嵌到成品。保留 LF 行尾和库文件原字节。场景、地形、材质、文字、碰撞与移动逻辑都在 `scene.js`。界面和样式在 `shell.html`。源码里提到的照片名仅为建模参考，无需提供照片。字体由浏览器在本机选择。
-
-完整交付包另带离线成品和 `checks/`。最小源码包不含这两项。两种包均可独立重建。完整包可选回归使用 Node.js 24、Playwright 1.62.1 和本地 Chromium。先用 `node checks/route.cjs` 检查路线。将 BROWSER 环境变量设为本机 Chromium 可执行文件后，运行 `node checks/lift.cjs` 测试离线入口与交互，运行 `node checks/render_gate.cjs` 从同一 HTML 内置机位导出图片。测试依赖不影响正常游戏。
-
-## 来源和使用范围
-
-项目继承五马山校园漫游 V6.2.9，上一版 HTML SHA-256 为 `0fb8fecebbaa60b20529d1f2584bcdf9064d07b134c669a218b65c043538cb32`。唯一随游戏内嵌的第三方库沿用该版 Three.js r160，库头声明 MIT，见 THREE-LICENSE.txt。项目上游为 https://github.com/mrdoob/three.js/tree/r160 。本次核对了库头和运行时版本，未与上游发布包逐字节比对。
-
-Three.js 的 MIT 许可仅覆盖该库。工程未给其余代码、学校名称、标识及建筑表现另授公开许可。校园模型依据既有工程、照片和现场反馈近似制作，未独立确认第三方素材衍生使用、公开发布或商业使用权限。对外分发前请核对相应权利，并随附第三方许可。包内不含参考照片、录屏或账号信息。
+可选测试需要 Node.js。运行 node checks/route.cjs 检查高度、碰撞与双向路线。浏览器测试另需 Playwright 和 Chromium，BROWSER 环境变量指向 Chromium 可执行文件。运行 node checks/lift.cjs 从正常离线入口用固定步长模拟移动，跳过运动中间帧绘制，再测实际输入、弹窗、地图、昼夜和乘梯。node checks/views.cjs 使用同一 HTML 的内置 ?capture=1 导出无界面实渲，便于复核模型。
